@@ -1,5 +1,9 @@
 <div class="todo">
-  <input type="checkbox" />
-  <span> add something here </span>
-  <button>x</button>
+  <input
+    type="checkbox"
+    (change)="toggleTodo(item.id)"
+    [checked]="item.status === 'done'"
+  />
+  <span> {{ item.name }}</span>
+  <button (click)="deleteItem.emit(item.id)">x</button>
 </div>

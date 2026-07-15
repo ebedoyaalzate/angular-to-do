@@ -1,14 +1,32 @@
 <form [formGroup]="filterForm">
   <label for="all">
-    <input type="radio" formControlName="filter" value="all" id="all" />
+    <input
+      type="radio"
+      formControlName="filter"
+      value="all"
+      id="all"
+      (change)="setFilter('all')"
+    />
     <span>All</span>
   </label>
   <label for="pending">
-    <input type="radio" formControlName="filter" value="pending" id="pending" />
+    <input
+      type="radio"
+      formControlName="filter"
+      value="pending"
+      id="pending"
+      (change)="setFilter('pending')"
+    />
     <span>Pending</span>
   </label>
   <label for="done">
-    <input type="radio" formControlName="filter" value="done" id="done" />
+    <input
+      type="radio"
+      formControlName="filter"
+      value="done"
+      id="done"
+      (change)="setFilter('done')"
+    />
     <span>Done</span>
   </label>
 </form>

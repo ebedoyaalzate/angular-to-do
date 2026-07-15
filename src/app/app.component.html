@@ -1,8 +1,12 @@
 <section class="menu">
-  <input type="text" />
-  <button>Add</button>
+  <input type="text" #item />
+  <button (click)="addNewItem(item)">Add</button>
 </section>
 <app-todos-filter></app-todos-filter>
 <section class="todo-list">
-  <app-todo-item></app-todo-item>
+  <app-todo-item
+    *ngFor="let item of todoList$ | async"
+    [item]="item"
+    (deleteItem)="deleteItem($event)"
+  ></app-todo-item>
 </section>
